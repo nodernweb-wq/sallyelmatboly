@@ -1,4 +1,4 @@
-import { SECTIONS } from "@/data/site";
+import { getContent } from "@/lib/content";
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
 import Tiles from "@/components/Tiles";
@@ -14,10 +14,11 @@ import Footer from "@/components/Footer";
 
 const MAP = { hero: Hero, tiles: Tiles, brands: Brands, stats: Stats, about: About, works: WorksSection, services: Services, steps: Steps, reviews: ReviewsSection, contact: Contact };
 
-export default function Page() {
+export default async function Page() {
+  const { SECTIONS, SITE, NAV } = await getContent();
   return (
     <>
-      <Nav />
+      <Nav SITE={SITE} NAV={NAV} />
       <main>{SECTIONS.filter((s) => s.on && MAP[s.id]).map((s) => { const C = MAP[s.id]; return <C key={s.id} />; })}</main>
       <Footer />
     </>

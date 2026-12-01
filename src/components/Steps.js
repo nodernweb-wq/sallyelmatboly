@@ -1,9 +1,10 @@
-import { STEPS } from "@/data/site";
+import { getContent } from "@/lib/content";
 import Head from "./Head";
 
 const bg = { gold: "bg-gold-d", peach: "bg-peach", pink: "bg-pink" };
 
-export default function Steps() {
+export default async function Steps() {
+  const { STEPS } = await getContent();
   return (
     <section id="steps" aria-labelledby="stp-h" className="cv border-t border-white/5 py-9">
       <div className="wrap">

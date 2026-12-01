@@ -1,9 +1,10 @@
-import { HERO } from "@/data/site";
+import { getContent } from "@/lib/content";
 import { wa } from "@/lib/utils";
 import Img from "./Img";
 import Icon from "./Icon";
 
-export default function Hero() {
+export default async function Hero() {
+  const { HERO, CONTACT_LINKS } = await getContent();
   const p = HERO.primary;
   return (
     <section id="top" className="relative h-[calc(100vh-64px)] h-[calc(100svh-64px)] min-h-[560px] overflow-hidden">
@@ -23,7 +24,7 @@ export default function Hero() {
           <h1 className="mt-3 text-[clamp(1.35rem,6.2vw,1.55rem)] font-extrabold leading-[1.35] text-white sm:text-3xl lg:text-[2.35rem] lg:leading-[1.3]">{HERO.title}</h1>
           <p className="mt-2.5 text-[13.5px] leading-[1.75] text-muted lg:text-[15.5px]">{HERO.text}</p>
           <div className="mt-4 grid grid-cols-[1.12fr_1fr] gap-3 lg:mt-6">
-            <a href={wa(p.text)} rel="noopener" className="btn btn-gold !h-[50px] !px-3"><Icon n="arrowL" className="h-[18px] w-[18px]" />{p.label}</a>
+            <a href={wa(CONTACT_LINKS, p.text)} rel="noopener" className="btn btn-gold !h-[50px] !px-3"><Icon n="arrowL" className="h-[18px] w-[18px]" />{p.label}</a>
             <a href={HERO.secondary.href} className="btn btn-ghost !h-[50px] !px-3 !text-[14px]"><Icon n="playc" className="h-5 w-5 text-gold" />{HERO.secondary.label}</a>
           </div>
         </div>

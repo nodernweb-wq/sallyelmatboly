@@ -15,7 +15,7 @@ export const SITE = {
   country: "EG", countryName: "مصر",
   title: "The Podcaster Studio | مونتيرة ريلز وإعلانات UGC وبودكاست في مصر",
   description: "مونتيرة وصانعة محتوى في مصر بخبرة 8 سنين، بعمل ريلز وإعلانات UGC ومونتاج بودكاست للبراندات، وبكتب السكريبت وأسلّم الفيديو جاهز للنشر.",
-  keywords: ["مونتاج ريلز", "مونتيرة في مصر", "مونتاج فيديو", "إعلانات UGC", "صانعة محتوى", "مونتاج بودكاست", "كتابة سكريبت", "ستوديو بودكاست", "The Podcaster Studio"],
+  keywords: ["مونتاج ريلز", "مونتيرة في مصر", "مونتاج فيديو", "إعلانات UGC", "صانعة محتوى", "مونتاج بودكاست", "كتابة سكريبت", "ستوديو بودكاست", "The Podcaster Studio","sally elmatboly"],
   themeColor: "#12100e",
   ogImage: "/images/hero.webp", // replace with /og.jpg (1200x630) when you add one
   logo: "/images/logo.webp",
@@ -23,7 +23,7 @@ export const SITE = {
 };
 
 export const CONTACT_LINKS = {
-  whatsapp: "2010", // TODO: digits only with country code
+  whatsapp: "201000000000", // TODO: digits only with country code
   whatsappText: "أهلاً، عندي فكرة مشروع وعايزة/عايز أتكلم معاكي.",
   instagram: "https://www.instagram.com/", // TODO
   tiktok: "https://www.tiktok.com/", // TODO
@@ -84,17 +84,18 @@ export const ABOUT = {
 
 export const WORKS = {
   eyebrow: "معرض الأعمال", eyebrowIcon: "clap", title: "شغلي",
-  filters: [{ id: "all", label: "الكل" }, { id: "reels", label: "ريلز" }, { id: "edit", label: "مونتاج" }, { id: "ugc", label: "إعلانات UGC" }],
+  filters: [{ id: "all", label: "الكل" }, { id: "reels", label: "ريلز" }, { id: "edit", label: "مونتاج" }, { id: "ugc", label: "إعلانات UGC" }, { id: "podcast", label: "بودكاست" }],
   initial: 4, more: "عرض المزيد من الأعمال",
-   items: [
-    { id: "w1", cat: "ugc",   badge: "إعلان UGC",      tone: "pink", title: "إعلان UGC",    views: "850K", cover: "/images/works/ugc-1.webp",   video: "/videos/ugc-1.mp4",   href: "" },
-    { id: "w2", cat: "reels", badge: "ريلز",           title: "صناعة ريلز",   views: "1.2M", cover: "/images/works/reels-2.webp", video: "/videos/reels-2.mp4", href: "" },
-    { id: "w3", cat: "edit",  badge: "مونتاج",         title: "مونتاج ١",     views: "920K", cover: "/images/works/edit-1.webp",  video: "/videos/edit-1.mp4",  href: "" },
-    { id: "w4", cat: "edit",  badge: "مونتاج",         title: "مونتاج ٢",     views: "1.5M", cover: "/images/works/edit-2.webp",  video: "/videos/edit-2.mp4",  href: "" },
-    { id: "w5", cat: "edit",  badge: "مونتاج",         title: "مونتاج ٣",     views: "640K", cover: "/images/works/edit-3.webp",  video: "/videos/edit-3.mp4",  href: "" },
-    { id: "w6", cat: "edit",  badge: "مونتاج",         title: "مونتاج ٤",     views: "780K", cover: "/images/works/edit-4.webp",  video: "/videos/edit-4.mp4",  href: "" },
-    { id: "w7", cat: "edit",  badge: "مونتاج",         title: "مونتاج ٥",     views: "500K", cover: "/images/works/edit-5.webp",  video: "/videos/edit-5.mp4",  href: "" },
-    { id: "w8", cat: "edit",  badge: "مونتاج",         title: "مونتاج ٦",     views: "430K", cover: "/images/works/edit-6.webp",  video: "/videos/edit-6.mp4",  href: "" },
+  // cover: image path in /public (optional) · video: mp4 path to play inside the site (optional) · href: external link (optional)
+  items: [
+    { id: "w1", cat: "ugc", badge: "إعلان UGC", tone: "pink", title: "إعلان UGC", views: "850K", cover: "/images/works/ugc-1.webp", video: "/videos/ugc-1.mp4", href: "" },
+    { id: "w2", cat: "reels", badge: "ريلز", tone: "gold", title: "صناعة ريلز", views: "1.2M", cover: "/images/works/reels-2.webp", video: "/videos/reels-2.mp4", href: "" },
+    { id: "w3", cat: "edit", badge: "مونتاج", tone: "gold", title: "مونتاج ١", views: "920K", cover: "/images/works/edit-1.webp", video: "/videos/edit-1.mp4", href: "" },
+    { id: "w4", cat: "edit", badge: "مونتاج", tone: "gold", title: "مونتاج ٢", views: "1.5M", cover: "/images/works/edit-2.webp", video: "/videos/edit-2.mp4", href: "" },
+    { id: "w5", cat: "edit", badge: "مونتاج", tone: "gold", title: "مونتاج ٣", views: "640K", cover: "/images/works/edit-3.webp", video: "/videos/edit-3.mp4", href: "" },
+    { id: "w6", cat: "edit", badge: "مونتاج", tone: "gold", title: "مونتاج ٤", views: "780K", cover: "/images/works/edit-4.webp", video: "/videos/edit-4.mp4", href: "" },
+    { id: "w7", cat: "edit", badge: "مونتاج", tone: "gold", title: "مونتاج ٥", views: "500K", cover: "/images/works/edit-5.webp", video: "/videos/edit-5.mp4", href: "" },
+    { id: "w8", cat: "edit", badge: "مونتاج", tone: "gold", title: "مونتاج ٦", views: "430K", cover: "/images/works/edit-6.webp", video: "/videos/edit-6.mp4", href: "" },
   ],
   viewsWord: "مشاهدة",
 };
@@ -138,3 +139,5 @@ export const CTA = {
 };
 
 export const FOOTER = { text: "مونتيرة وصانعة ريلز" };
+
+export const DEFAULTS = { SITE, CONTACT_LINKS, SECTIONS, NAV, HERO, TILES, BRANDS, STATS, ABOUT, WORKS, SERVICES, STEPS, REVIEWS, CTA, FOOTER };

@@ -1,14 +1,30 @@
 const dev = process.env.NODE_ENV !== "production";
+const R2 = (process.env.R2_PUBLIC_URL || "").replace(/\/$/, "");
+const r2Origin = R2 ? new URL(R2).origin : "";
+const r2Api = "https://*.r2.cloudflarestorage.com";
+const firebase = "https://identitytoolkit.googleapis.com https://securetoken.googleapis.com";
+
 const csp = [
-  "default-src 'self'", `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`, "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:", "media-src 'self' blob:", "font-src 'self'", "connect-src 'self'", "frame-ancestors 'none'", "base-uri 'self'", "form-action 'self'", "object-src 'none'",
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`,
+  "style-src 'self' 'unsafe-inline'",
+  `img-src 'self' data: blob: ${r2Origin}`,
+  `media-src 'self' blob: ${r2Origin}`,
+  "font-src 'self'",
+  `connect-src 'self' ${r2Api} ${firebase}`,
+  "frame-ancestors 'none'", "base-uri 'self'", "form-action 'self'", "object-src 'none'",
 ].join("; ");
 
 /** @type {import('next').NextConfig} */
 export default {
   poweredByHeader: false,
   reactStrictMode: true,
-  images: { formats: ["image/avif", "image/webp"], deviceSizes: [360, 414, 640, 828, 1080, 1440, 1920], minimumCacheTTL: 31536000 },
+  images: {
+    formats: ["image/avif", "image/webp"],
+    deviceSizes: [360, 414, 640, 828, 1080, 1440, 1920],
+    minimumCacheTTL: 31536000, // cache optimized images for a year => fewer re-optimizations
+    remotePatterns: R2 ? [{ protocol: "https", hostname: new URL(R2).hostname, pathname: "/**" }] : [],
+  },
   async headers() {
     const sec = [
       { key: "Content-Security-Policy", value: csp },
@@ -23,6 +39,7 @@ export default {
       { source: "/:path*", headers: sec },
       { source: "/images/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
       { source: "/videos/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
+      { source: "/admin", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
     ];
   },
 };

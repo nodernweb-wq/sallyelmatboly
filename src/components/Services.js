@@ -1,8 +1,9 @@
-import { SERVICES } from "@/data/site";
+import { getContent } from "@/lib/content";
 import Head from "./Head";
 import Icon from "./Icon";
 
-export default function Services() {
+export default async function Services() {
+  const { SERVICES } = await getContent();
   return (
     <section id="services" aria-labelledby="srv-h" className="cv border-t border-white/5 py-9">
       <div className="wrap">

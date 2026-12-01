@@ -1,9 +1,8 @@
 "use client";
 import { useRef, useState } from "react";
-import { REVIEWS } from "@/data/site";
 import Icon from "./Icon";
 
-export default function Reviews() {
+export default function Reviews({ data: REVIEWS }) {
   const ref = useRef(null);
   const [act, setAct] = useState(0);
   const n = REVIEWS.items.length;

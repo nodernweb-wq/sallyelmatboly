@@ -1,7 +1,8 @@
-import { TILES } from "@/data/site";
+import { getContent } from "@/lib/content";
 import Icon from "./Icon";
 
-export default function Tiles() {
+export default async function Tiles() {
+  const { TILES } = await getContent();
   return (
     <section aria-label="التخصصات" className="wrap py-4">
       <ul className="rv grid grid-cols-4 gap-2 rounded-3xl border border-line/80 bg-card/60 p-3">

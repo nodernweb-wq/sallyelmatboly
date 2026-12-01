@@ -1,7 +1,8 @@
-import { BRANDS } from "@/data/site";
+import { getContent } from "@/lib/content";
 import Icon from "./Icon";
 
-export default function Brands() {
+export default async function Brands() {
+  const { BRANDS } = await getContent();
   return (
     <section id="brands" aria-labelledby="brands-h" className="cv border-y border-white/5 py-8">
       <div className="wrap rv text-center">

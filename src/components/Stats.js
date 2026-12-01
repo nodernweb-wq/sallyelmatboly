@@ -1,6 +1,7 @@
-import { STATS } from "@/data/site";
+import { getContent } from "@/lib/content";
 
-export default function Stats() {
+export default async function Stats() {
+  const { STATS } = await getContent();
   return (
     <section aria-label="أرقام" className="wrap py-7">
       <ul className="grid grid-cols-2 gap-3.5 lg:grid-cols-4">

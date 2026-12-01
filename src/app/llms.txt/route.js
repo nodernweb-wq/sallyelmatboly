@@ -1,7 +1,8 @@
-import { SITE, ABOUT, SERVICES, STATS, STEPS, WORKS } from "@/data/site";
+import { getContent } from "@/lib/content";
 
 // Plain-text summary for AI assistants / answer engines (GEO).
-export function GET() {
+export async function GET() {
+  const { SITE, ABOUT, SERVICES, STATS, STEPS, WORKS } = await getContent();
   const t = [
     `# ${SITE.name} – ${SITE.role} (${SITE.countryName})`, `> ${SITE.description}`, "", `Website: ${SITE.url}`, "",
     "## عن صاحبة الستوديو", ABOUT.text, "", "## الأرقام", ...STATS.map((s) => `- ${s.label}: ${s.value}`), "",

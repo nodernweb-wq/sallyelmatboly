@@ -1,10 +1,9 @@
 "use client";
 import { useState } from "react";
-import { SITE, NAV } from "@/data/site";
 import Image from "next/image";
 import Icon from "./Icon";
 
-export default function Nav() {
+export default function Nav({ SITE, NAV }) {
   const [open, setOpen] = useState(false);
   return (
     <header className="sticky top-0 z-50 border-b border-white/5 bg-head/90 backdrop-blur-xl">

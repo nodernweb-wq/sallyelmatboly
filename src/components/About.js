@@ -1,8 +1,9 @@
-import { ABOUT, SITE } from "@/data/site";
+import { getContent } from "@/lib/content";
 import Img from "./Img";
 import Icon from "./Icon";
 
-export default function About() {
+export default async function About() {
+  const { ABOUT, SITE } = await getContent();
   return (
     <section id="about" aria-label="عني" className="cv wrap py-5">
       <div className="rv relative overflow-hidden rounded-[28px] border border-gold/15 bg-[linear-gradient(160deg,#1f1a15,#15110e)] p-5 sm:p-8 lg:grid lg:grid-cols-[260px_1fr] lg:gap-10">
