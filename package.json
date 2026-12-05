@@ -17,6 +17,11 @@
     "react-dom": "^19.0.0",
     "server-only": "^0.0.1"
   },
+  "overrides": {
+    "jwks-rsa": {
+      "jose": "^4.15.9"
+    }
+  },
   "devDependencies": {
     "@fontsource-variable/cairo": "^5.1.0",
     "@fontsource-variable/outfit": "^5.1.0",
