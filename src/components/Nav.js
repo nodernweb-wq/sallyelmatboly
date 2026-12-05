@@ -17,7 +17,7 @@ export default function Nav({ SITE, NAV }) {
         </nav>
         <button type="button" aria-expanded={open} aria-controls="menu" aria-label="القائمة" onClick={() => setOpen(!open)} className="grid h-11 w-11 place-items-center rounded-full border border-line bg-card text-gold transition active:scale-90 lg:hidden"><Icon n={open ? "close" : "menu"} /></button>
       </div>
-      <div id="menu" className={`grid overflow-hidden transition-[grid-template-rows] duration-500 ease-[cubic-bezier(.16,1,.3,1)] lg:hidden ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
+      <div id="menu" className={`absolute inset-x-0 top-full grid overflow-hidden bg-head/95 backdrop-blur-xl transition-[grid-template-rows] duration-500 ease-[cubic-bezier(.16,1,.3,1)] lg:hidden ${open ? "grid-rows-[1fr] border-b border-white/5 shadow-[0_24px_40px_-20px_rgba(0,0,0,.8)]" : "grid-rows-[0fr]"}`}>
         <div className="min-h-0">
           <nav aria-label="قائمة الموبايل" className="wrap flex flex-col pb-3">
             {NAV.map((n, i) => (

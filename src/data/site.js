@@ -19,7 +19,7 @@ export const SITE = {
   themeColor: "#12100e",
   ogImage: "/images/hero.webp", // replace with /og.jpg (1200x630) when you add one
   logo: "/images/logo.webp",
-  copyright: "© 2026. كل الحقوق محفوظة.",
+  copyright: "© 2018. كل الحقوق محفوظة.",
 };
 
 export const CONTACT_LINKS = {
